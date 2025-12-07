@@ -1,5 +1,6 @@
 package com.aniketproject.airlinereservation.Passenger;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,6 +12,7 @@ import java.util.Map;
 @RequestMapping("/api/passenger")
 public class PassengerController {
 
+    @Autowired
     private final PassengerService passengerService;
 
     public PassengerController(PassengerService passengerService) {
@@ -57,7 +59,7 @@ public class PassengerController {
 
     }
 
-    @PutMapping("updatePassenger/{passengerEmailId}")
+    @PutMapping("/updatePassenger/{passengerEmailId}")
     public ResponseEntity<String> updatePassenger(@PathVariable String passengerEmailId, @RequestBody Passenger updatePassenger) {
 
         Passenger updated = passengerService.updatePassenger(passengerEmailId, updatePassenger);

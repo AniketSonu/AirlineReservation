@@ -5,112 +5,87 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.Objects;
 
-
 @Document
 public class Airlines {
-
     @Id
     private String id;
-    private String CarrierName;
-    private String OperatingDay;
-    private String ArrivalTime;
-    private String DepartureTime;
-    private String SourceAirport;
-    private String DestinationAirport;
+    private String airlineName;
+    private String airlineCode;
+    private String source_airport;
+    private String destination_airport;
+    private String timings;
 
-    public Airlines() {
-
+    public Airlines()
+    {
     }
 
-    public Airlines(String id, String carrierName, String operatingDay, String arrivalTime, String departureTime, String sourceAirport, String destinationAirport) {
+    public Airlines(String id, String airlineName, String airlineCode, String source_airport, String destination_airport, String timings) {
         this.id = id;
-        CarrierName = carrierName;
-        OperatingDay = operatingDay;
-        ArrivalTime = arrivalTime;
-        DepartureTime = departureTime;
-        SourceAirport = sourceAirport;
-        DestinationAirport = destinationAirport;
-
+        this.airlineName = airlineName;
+        this.airlineCode = airlineCode;
+        this.source_airport = source_airport;
+        this.destination_airport = destination_airport;
+        this.timings = timings;
     }
 
     public String getId() {
         return id;
     }
 
+
     public void setId(String id) {
         this.id = id;
     }
 
-    public String getCarrierName() {
-        return CarrierName;
+    public String getAirlineName() {
+        return airlineName;
     }
 
-    public void setCarrierName(String carrierName) {
-        CarrierName = carrierName;
+    public void setAirlineName(String airlineName) {
+        this.airlineName = airlineName;
     }
 
-    public String getOperatingDay() {
-        return OperatingDay;
+    public String getAirlineCode() {
+        return airlineCode;
     }
 
-    public void setOperatingDay(String operatingDay) {
-        OperatingDay = operatingDay;
+    public void setAirlineCode(String airlineCode) {
+        this.airlineCode = airlineCode;
     }
 
-    public String getArrivalTime() {
-        return ArrivalTime;
+    public String getSource_airport() {
+        return source_airport;
     }
 
-    public void setArrivalTime(String arrivalTime) {
-        ArrivalTime = arrivalTime;
+    public void setSource_airport(String source_airport) {
+        this.source_airport = source_airport;
     }
 
-    public String getDepartureTime() {
-        return DepartureTime;
+    public String getTimings() {
+        return timings;
     }
 
-    public void setDepartureTime(String departureTime) {
-        DepartureTime = departureTime;
+    public void setTimings(String timings) {
+        this.timings = timings;
     }
 
-    public String getSourceAirport() {
-        return SourceAirport;
+    public String getDestination_airport() {
+        return destination_airport;
     }
 
-    public void setSourceAirport(String sourceAirport) {
-        SourceAirport = sourceAirport;
-    }
-
-    public String getDestinationAirport() {
-        return DestinationAirport;
-    }
-
-    public void setDestinationAirport(String destinationAirport) {
-        DestinationAirport = destinationAirport;
-    }
-
-    @Override
-    public String toString() {
-        return "Airlines{" +
-                "id='" + id + '\'' +
-                ", CarrierName='" + CarrierName + '\'' +
-                ", OperatingDay='" + OperatingDay + '\'' +
-                ", ArrivalTime='" + ArrivalTime + '\'' +
-                ", DepartureTime='" + DepartureTime + '\'' +
-                ", SourceAirport='" + SourceAirport + '\'' +
-                ", DestinationAirport='" + DestinationAirport + '\'' +
-                '}';
+    public void setDestination_airport(String destination_airport) {
+        this.destination_airport = destination_airport;
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Airlines airlines = (Airlines) o;
-        return Objects.equals(id, airlines.id) && Objects.equals(CarrierName, airlines.CarrierName) && Objects.equals(OperatingDay, airlines.OperatingDay) && Objects.equals(ArrivalTime, airlines.ArrivalTime) && Objects.equals(DepartureTime, airlines.DepartureTime) && Objects.equals(SourceAirport, airlines.SourceAirport) && Objects.equals(DestinationAirport, airlines.DestinationAirport);
+        return Objects.equals(id, airlines.id) && Objects.equals(airlineName, airlines.airlineName) && Objects.equals(airlineCode, airlines.airlineCode) && Objects.equals(source_airport, airlines.source_airport) && Objects.equals(destination_airport, airlines.destination_airport) && Objects.equals(timings, airlines.timings);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, CarrierName, OperatingDay, ArrivalTime, DepartureTime, SourceAirport, DestinationAirport);
+        return Objects.hash(id, airlineName, airlineCode, source_airport, destination_airport, timings);
     }
 }

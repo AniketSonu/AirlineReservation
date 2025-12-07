@@ -1,4 +1,6 @@
 package com.aniketproject.airlinereservation.Bookings;
 
-public interface BookingRepository {
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+public interface BookingRepository extends MongoRepository<Bookings, Integer> {
 }
