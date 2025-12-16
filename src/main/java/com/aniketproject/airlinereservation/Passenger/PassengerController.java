@@ -44,20 +44,6 @@ public class PassengerController {
 
         return ResponseEntity.ok("Passenger with Email_ID " + passengerEmailId + " deleted successfully.");
     }
-    @DeleteMapping("deletepassenger")
-    public ResponseEntity<String> deleteAllPassenger(@RequestBody Map<String, String> passengerEmailId ) {
-
-
-        boolean deleted = passengerService.deletePassenger(passengerEmailId.toString());
-
-        if (!deleted) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("Passenger with Email_ID " + passengerEmailId + " not found.");
-        }
-
-        return ResponseEntity.ok("Passenger with ID " + passengerEmailId + " deleted successfully.");
-
-    }
 
     @PutMapping("/updatePassenger/{passengerEmailId}")
     public ResponseEntity<String> updatePassenger(@PathVariable String passengerEmailId, @RequestBody Passenger updatePassenger) {

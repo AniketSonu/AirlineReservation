@@ -1,12 +1,12 @@
 package com.aniketproject.airlinereservation.Airlines;
 
-import com.aniketproject.airlinereservation.Bookings.Bookings;
-import com.aniketproject.airlinereservation.Passenger.Passenger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Date;
 import java.util.List;
 
 @RestController
@@ -23,7 +23,7 @@ public class AirlinesController {
     @PostMapping("/addairlines")
     public ResponseEntity<String> addAirlines(@RequestBody Airlines airlines) {
         Airlines saved = airlinesService.addAirlines(airlines);
-        return ResponseEntity.status(HttpStatus.CREATED).body("Airlines Document created with Email_id: " + saved.getId());
+        return ResponseEntity.status(HttpStatus.CREATED).body("Airlines Document created with Email_id: " + saved.getAirline_id());
     }
 
 

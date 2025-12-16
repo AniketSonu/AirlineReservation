@@ -1,3 +1,4 @@
+
 package com.aniketproject.airlinereservation.Bookings;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +22,7 @@ public class BookingController {
     @PostMapping("/addbooking")
     public ResponseEntity<String> addBooking(@RequestBody Bookings bookings) {
         Bookings saved = bookingService.addBooking(bookings);
-        return ResponseEntity.status(HttpStatus.CREATED).body("Passenger Document created with Email_id: " + saved.getBookingId());
+        return ResponseEntity.status(HttpStatus.CREATED).body("Booking Document created with Email_id: " + saved.getBookingId());
 
     }
 

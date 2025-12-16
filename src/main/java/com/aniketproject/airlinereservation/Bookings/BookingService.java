@@ -1,6 +1,6 @@
+
 package com.aniketproject.airlinereservation.Bookings;
 
-import com.aniketproject.airlinereservation.Airlines.Airlines;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

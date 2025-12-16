@@ -1,5 +1,7 @@
+
 package com.aniketproject.airlinereservation.Bookings;
 
+import com.aniketproject.airlinereservation.Passenger.Passenger;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -14,6 +16,7 @@ public class Bookings {
     private String TotalPrice;
     private String BookingStatus;
 
+
     public Bookings(){
 
     }
@@ -23,7 +26,10 @@ public class Bookings {
         this.TravelDate = TravelDate;
         this.TotalPrice = TotalPrice;
         this.BookingStatus = BookingStatus;
+
     }
+
+
 
     public Integer getBookingId() {
         return BookingId;
@@ -64,6 +70,7 @@ public class Bookings {
                 ", TravelDate='" + TravelDate + '\'' +
                 ", TotalPrice='" + TotalPrice + '\'' +
                 ", BookingStatus='" + BookingStatus + '\'' +
+
                 '}';
     }
 
