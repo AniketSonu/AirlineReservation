@@ -26,13 +26,13 @@ public class PassengerController {
 
     }
 
-    @GetMapping("getpassenger")
+    @GetMapping("/getpassenger")
     public ResponseEntity<List<Passenger>> getPassenger() {
         return ResponseEntity.ok(passengerService.getPassenger());
 
     }
 
-    @DeleteMapping("deletepassenger/{passengerEmailId}")
+    @DeleteMapping("/deletepassenger/{passengerEmailId}")
     public ResponseEntity<String> deletePassenger(@PathVariable String passengerEmailId) {
 
         boolean deleted = passengerService.deletePassenger(passengerEmailId);

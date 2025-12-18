@@ -32,6 +32,11 @@ public class AirlinesController {
         return ResponseEntity.ok(airlinesService.getAllAirlines());
     }
 
+    @GetMapping("/SearchAirline/{Date}")
+    public ResponseEntity<List<Airlines>> SearchAirline(@PathVariable Date date) {
+        return ResponseEntity.ok(airlinesService.getAllAirlinesByDate(date != null ? date : new Date()));
+    }
+
     @DeleteMapping("/deleteairlines/{airline_ID}")
     public ResponseEntity<String> deleteairline(@PathVariable String airline_ID) {
 

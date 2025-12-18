@@ -29,6 +29,14 @@ public class AirlinesService {
     }
 
 
+
+
+    public List<Airlines> getAllAirlinesByDate(Date date)
+    {
+        return airlinesRepository.findAirlinesByDate(date);
+    }
+
+
     public boolean deleteairline(String airline_ID)
     {
         if (!airlinesRepository.existsById(airline_ID)) {

@@ -16,20 +16,24 @@ public class Airlines {
     private String destination_airport;
     private String timings;
     private Date date;
+    private String total_seats;
+    private String available_seats;
 
     public Airlines()
     {
     }
 
 
-    public Airlines(String airline_id, String airlineName, String airlineCode, String source_airport, String destination_airport, String timings, Date date) {
-        this.airline_id = airline_id;
-        this.airlineName = airlineName;
-        this.airlineCode = airlineCode;
-        this.source_airport = source_airport;
-        this.destination_airport = destination_airport;
-        this.timings = timings;
+    public Airlines(String available_seats, String total_seats, Date date, String timings, String destination_airport, String source_airport, String airlineCode, String airlineName, String airline_id) {
+        this.available_seats = available_seats;
+        this.total_seats = total_seats;
         this.date = date;
+        this.timings = timings;
+        this.destination_airport = destination_airport;
+        this.source_airport = source_airport;
+        this.airlineCode = airlineCode;
+        this.airlineName = airlineName;
+        this.airline_id = airline_id;
     }
 
     @Override
@@ -42,6 +46,8 @@ public class Airlines {
                 ", destination_airport='" + destination_airport + '\'' +
                 ", timings='" + timings + '\'' +
                 ", date=" + date +
+                ", total_seats='" + total_seats + '\'' +
+                ", available_seats='" + available_seats + '\'' +
                 '}';
     }
 
@@ -100,6 +106,22 @@ public class Airlines {
 
     public void setDate(Date date) {
         this.date = date;
+    }
+
+    public String getTotal_seats() {
+        return total_seats;
+    }
+
+    public void setTotal_seats(String total_seats) {
+        this.total_seats = total_seats;
+    }
+
+    public String getAvailable_seats() {
+        return available_seats;
+    }
+
+    public void setAvailable_seats(String available_seats) {
+        this.available_seats = available_seats;
     }
 
     @Override
